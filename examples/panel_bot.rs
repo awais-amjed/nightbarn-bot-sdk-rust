@@ -9,8 +9,8 @@ mod common;
 use std::collections::HashMap;
 use std::sync::{Arc, Mutex};
 
-use rift_bot::panel::{Block, actions, button, fields, heading, progress};
-use rift_bot::{Bot, PanelOptions};
+use nightbarn_bot::panel::{Block, actions, button, fields, heading, progress};
+use nightbarn_bot::{Bot, PanelOptions};
 use serde_json::json;
 
 struct Poll {
@@ -96,7 +96,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
             {
                 polls.lock().unwrap().insert(id, poll);
             }
-            Ok::<(), rift_bot::BotError>(())
+            Ok::<(), nightbarn_bot::BotError>(())
         }
     })
     .await?;

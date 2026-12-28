@@ -4,7 +4,7 @@
 
 mod common;
 
-use rift_bot::Bot;
+use nightbarn_bot::Bot;
 use serde_json::json;
 
 #[tokio::main]

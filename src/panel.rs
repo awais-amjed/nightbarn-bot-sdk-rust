@@ -2,7 +2,7 @@
 //!
 //! A block is plain JSON, and anything not in the vocabulary is not drawn:
 //! a bot never controls a pixel, only a structure. These are shorthands for
-//! the shapes Rift draws; a block written out by hand works the same.
+//! the shapes Nightbarn draws; a block written out by hand works the same.
 
 use serde_json::{Value, json};
 
@@ -52,7 +52,7 @@ pub fn button(label: &str, action: &str) -> Button {
 
 impl Button {
     /// A weight, not a colour: a bot cannot paint a button into looking like
-    /// part of Rift's own chrome.
+    /// part of Nightbarn's own chrome.
     pub fn primary(mut self) -> Self {
         self.style = Some("primary");
         self

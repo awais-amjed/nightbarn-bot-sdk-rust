@@ -1,4 +1,4 @@
-//! Write a bot for [Rift](https://joinrift.app) in Rust.
+//! Write a bot for [Nightbarn](https://nightbarn.app) in Rust.
 //!
 //! The formats this crate must match byte for byte are in `WIRE.md`, and
 //! `tests/wire_vectors.json` holds them as numbers.

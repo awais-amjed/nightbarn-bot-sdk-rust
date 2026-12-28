@@ -159,8 +159,10 @@ pub fn to_base58(bytes: &[u8]) -> String {
 ///
 /// `localhost` is a constant and not the server's address (WIRE.md §4):
 /// GoTrue refuses most real addresses, and the two fields exist so a *wallet*
-/// can say which site is asking. Rift has no wallet, and the key is derived
+/// can say which site is asking. Nightbarn has no wallet, and the key is derived
 /// per `(host, serverId)` and posted only to the host it was derived for.
+///
+/// "Sign in to Rift." is part of what is signed and keeps the app's old name.
 pub fn sign_siws(identity: &ServerIdentity) -> (String, String) {
     let address = to_base58(&identity.public_key);
     let nonce: String = b64(&random_bytes::<12>())

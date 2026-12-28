@@ -1,4 +1,4 @@
-//! Listening to a Rift server's Realtime.
+//! Listening to a Nightbarn server's Realtime.
 //!
 //! The database announces what a bot may hear on its own topic,
 //! `user:<bot id>`, which nobody else may join. Realtime speaks Phoenix's

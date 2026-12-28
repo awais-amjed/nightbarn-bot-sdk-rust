@@ -1,6 +1,6 @@
 //! Suggestions while somebody types a command (WIRE.md §7).
 //!
-//! A member's Rift asks as they type `/play thats so tr`, on this bot's own
+//! A member's Nightbarn asks as they type `/play thats so tr`, on this bot's own
 //! topic, and the bot answers on theirs. Nothing is stored: both halves are
 //! Realtime broadcasts, gone once delivered.
 //!

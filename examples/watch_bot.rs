@@ -13,7 +13,7 @@ use std::collections::HashMap;
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 
-use rift_bot::Bot;
+use nightbarn_bot::Bot;
 
 const WINDOW: Duration = Duration::from_secs(10);
 const LIMIT: usize = 5;
@@ -55,7 +55,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
                     )
                     .await?;
                 }
-                Ok::<(), rift_bot::BotError>(())
+                Ok::<(), nightbarn_bot::BotError>(())
             }
         })
         .await?;

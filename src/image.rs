@@ -5,7 +5,7 @@
 //! are both in the first few hundred bytes, and a caller who got them wrong
 //! would get a picture that is not drawn, or a panel that jumps when it lands.
 //!
-//! Only the four kinds Rift draws in a panel (WIRE.md §5). Anything else is
+//! Only the four kinds Nightbarn draws in a panel (WIRE.md §5). Anything else is
 //! `None`: an SVG is a document rather than a picture, and is exactly the
 //! stranger's-code-in-every-client a panel exists to keep out.
 

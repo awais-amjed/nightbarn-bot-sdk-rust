@@ -1,12 +1,12 @@
 [package]
-name = "rift-bot"
+name = "nightbarn-bot"
 version = "0.2.5"
 edition = "2024"
-description = "Write a bot for Rift in Rust: commands, replies, live panels, DMs, and voice"
+description = "Write a bot for Nightbarn in Rust: commands, replies, live panels, DMs, and voice"
 license = "Apache-2.0"
 repository = "https://github.com/awais-amjed/rift-bot-sdk-rust"
-homepage = "https://joinrift.app"
-keywords = ["rift", "bot", "chat", "voice"]
+homepage = "https://nightbarn.app"
+keywords = ["nightbarn", "bot", "chat", "voice"]
 categories = ["api-bindings"]
 
 [features]

@@ -1,23 +1,28 @@
-# rift-bot
+# nightbarn-bot
 
-Write a bot for [Rift](https://joinrift.app) in Rust: commands, replies, live
-panels, DMs, and voice in stereo, against any self-hosted Rift server.
+Write a bot for [Nightbarn](https://nightbarn.app) in Rust: commands, replies, live
+panels, DMs, and voice in stereo, against any self-hosted Nightbarn server.
 
 A bot is an ordinary member whose identity lives in a file instead of a phone.
 It signs in the same way, sits under the same permissions, and can never read
 more than it has been granted. Channels stay end-to-end encrypted; a bot only
 reads a channel if an admin hands it that channel's key.
 
+Nightbarn was called Rift until December 2026, and this crate `rift-bot`. To move
+a bot over, depend on `nightbarn-bot` instead and write `nightbarn_bot` where it
+said `rift_bot`. Nothing else changes: the seed and the saved config stay as they
+are, and it is still the same bot on its server.
+
 ## Quick start
 
 ```toml
 [dependencies]
-rift-bot = "0.2"
+nightbarn-bot = "0.2"
 tokio = { version = "1", features = ["rt-multi-thread", "macros", "signal"] }
 ```
 
 ```rust
-use rift_bot::{Bot, BotSession, SessionConfig, load_seed};
+use nightbarn_bot::{Bot, BotSession, SessionConfig, load_seed};
 
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
@@ -33,7 +38,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
             if message.command() == "echo" {
                 bot.reply(&message, message.args()).await?;
             }
-            Ok::<(), rift_bot::BotError>(())
+            Ok::<(), nightbarn_bot::BotError>(())
         }
     })
     .await?;
@@ -80,7 +85,7 @@ explains each of these; the calls here have the same names in snake case.
 Behind the `voice` feature, so a text bot never builds a WebRTC stack:
 
 ```toml
-rift-bot = { version = "0.2", features = ["voice"] }
+nightbarn-bot = { version = "0.2", features = ["voice"] }
 ```
 
 The first build downloads LiveKit's prebuilt WebRTC library. On Linux the
@@ -99,14 +104,14 @@ is mono. The fork is on crates.io as
 [`RIFT.md`](https://github.com/awais-amjed/livekit-rust-sdks/blob/rift-crates/RIFT.md)
 on its `rift-crates` branch has the details. This crate moves back to LiveKit's own
 once LiveKit ships the fix. The TypeScript SDK gets the same fix through
-`@joinrift/rtc-node`, LiveKit's Node SDK on bindings built from the fork.
+`@nightbarn/rtc-node`, LiveKit's Node SDK on bindings built from the fork.
 
-Listeners hear the stereo on Rift 1.5.0-beta.1 or newer; an older Rift plays it in
-mono.
+Listeners hear the stereo on version 1.5.0-beta.1 of the app or newer; an older
+one plays it in mono.
 
 A key rotation mid-call is followed. Removing somebody from a channel rotates
 its key, and the members in the call seal the bot a new media key within a
-second; the server rings the bot (`voice_key`, Rift self-host 1.9.1 or newer)
+second; the server rings the bot (`voice_key`, Nightbarn self-host 1.9.1 or newer)
 and the connection takes it. Without the ring, on an older server or from
 `voice::join_voice` outside a `Bot`, it reads its key again every 30 seconds.
 What was in flight under the old key is lost, a beat of silence. Earlier
@@ -117,7 +122,7 @@ Members see the bot come and go. `join_voice` tells the server's members which
 channel the bot is in, and the connection tells them again when it closes, for
 any reason, the way a member's app does when it moves. Before 0.1.1 a bot said
 nothing, and a member's sidebar could keep drawing it in a call it had left
-until that member restarted Rift. `leave()` returns once they have been told
+until that member restarted Nightbarn. `leave()` returns once they have been told
 (five seconds at most).
 
 `stop()` then `play(next)` is a skip: the new `play` waits the moment it
@@ -146,7 +151,7 @@ handed on again, with `edited_at` set. An edge function's refusal keeps its `cod
 
 | Document | For |
 |---|---|
-| [`WIRE.md`](WIRE.md) | the exact formats this crate implements, copied from the Rift app |
+| [`WIRE.md`](WIRE.md) | the exact formats this crate implements, copied from the Nightbarn app |
 | `cargo doc --open --features voice` | every type and call |
 
 ## Tests
@@ -156,7 +161,7 @@ cargo test --features voice
 ```
 
 `tests/wire.rs` checks this crate byte for byte against test vectors generated
-from the Rift app's own crypto. The implementations never read each other's
+from the Nightbarn app's own crypto. The implementations never read each other's
 code, so agreeing on the vectors is what "compatible" means. The app's
 `tool/gen_wire_vectors.dart` writes this repository's copy of the vectors and
 of `WIRE.md`.

@@ -119,7 +119,7 @@ Issued At: <ISO-8601 UTC>
 `localhost` and `http://localhost` are **constants, not the server's address**,
 for the reason in `crypto_repository_identity.dart`: GoTrue's web3 grant
 refuses most real addresses, and these two fields exist so a wallet can tell
-you which site is asking — Rift has no wallet. The key is derived per
+you which site is asking — Nightbarn has no wallet. The key is derived per
 `(host, serverId)` and posted only to the host it was derived for.
 
 `Nonce` is any alphanumeric string; `Issued At` is the current UTC time. Both
@@ -145,7 +145,7 @@ only a structure.
 | `image` | `path`, `sha256`, `width?`, `height?`, `text?` | a picture |
 
 `style` is `primary`, `danger`, or absent. It is a **weight, not a colour** —
-a bot cannot paint a button into looking like part of Rift's own chrome.
+a bot cannot paint a button into looking like part of Nightbarn's own chrome.
 
 A button with no `label` or no `action` is dropped rather than half-drawn, and
 a block with nothing in it is dropped too: an empty row reads as a bug.
@@ -252,7 +252,7 @@ than is given, and `dm_key` in the vectors pins it.
 
 ### Which slot a key goes in
 
-LiveKit addresses keys by a slot in a fixed-size ring, not by Rift's version
+LiveKit addresses keys by a slot in a fixed-size ring, not by Nightbarn's version
 number, so the two are mapped:
 
 ```
@@ -368,7 +368,7 @@ starts at `(chunk + 16) × n`, and the object is `size + 16 × count` bytes. A
 reader refuses a `chunk` outside 4 KiB to 16 MiB, since it holds a whole chunk
 before it can open one, and a file whose chunks run out before the last.
 Because the position and the last flag are in the nonce, a server that reorders,
-drops or cuts off chunks makes a tag fail. Rift seals 1 MiB chunks.
+drops or cuts off chunks makes a tag fail. Nightbarn seals 1 MiB chunks.
 `chunked_attachment` pins three 4 KiB chunks by the SHA-256 of the whole object,
 with each chunk's nonce and the short last chunk in full.
 

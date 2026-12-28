@@ -81,14 +81,14 @@ pub struct PanelOptions {
     /// from them all the same: nothing stops another member naming a panel id
     /// they cannot see.
     pub only_for: Option<String>,
-    /// This is the bot's current panel, a player while it plays. Rift draws it
+    /// This is the bot's current panel, a player while it plays. Nightbarn draws it
     /// in the bar above the channel's message box rather than in the history,
     /// while the bot is connected, so it does not scroll away. Redraw with
     /// [`Bot::edit_panel_live`] to keep it there. WIRE.md §5.
     pub live: bool,
     /// The voice channel a live panel plays to. It is then the call's: everyone
     /// who can see that channel may read and press it, even from outside the
-    /// channel it was posted in, and Rift shows it to the people in the call
+    /// channel it was posted in, and Nightbarn shows it to the people in the call
     /// in every channel they read. Check a press came from somebody in the
     /// call all the same. Ignored without `live`; a server from before it
     /// ignores it too. Redraw with [`Bot::edit_panel_in_call`]. WIRE.md §5.
@@ -440,7 +440,7 @@ impl Bot {
         let handler = self.inner.on_error.lock().unwrap().clone();
         match handler {
             Some(handler) => handler(error),
-            None => log::warn!("[rift] {error}"),
+            None => log::warn!("[nightbarn] {error}"),
         }
     }
 

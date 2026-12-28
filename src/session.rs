@@ -1,4 +1,4 @@
-//! A bot's connection to one self-hosted Rift server.
+//! A bot's connection to one self-hosted Nightbarn server.
 //!
 //! There is no bot API to speak of, which is the point: a bot authenticates
 //! the way a person does, over the same `login` function, and is subject to

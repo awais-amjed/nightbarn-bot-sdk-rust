@@ -8,10 +8,10 @@
 
 use base64::Engine;
 use base64::engine::general_purpose::STANDARD;
-use rift_bot::body::{decode_body, encode_body};
-use rift_bot::crypto::*;
-use rift_bot::parse_invite;
-use rift_bot::sealed::*;
+use nightbarn_bot::body::{decode_body, encode_body};
+use nightbarn_bot::crypto::*;
+use nightbarn_bot::parse_invite;
+use nightbarn_bot::sealed::*;
 use serde_json::Value;
 
 fn vectors() -> Value {
@@ -199,11 +199,19 @@ fn the_three_invite_shapes() {
     // Split on the last `#` alone and the wrapper stays glued to the URL.
     let app = parse_invite("rift://join#http://localhost:8000#abc123").unwrap();
     assert_eq!(app.server_url, "http://localhost:8000");
-    let web = parse_invite("https://joinrift.app/join#https://x.supabase.co#dead99").unwrap();
-    assert_eq!(
-        (web.server_url.as_str(), web.invite_code.as_str()),
-        ("https://x.supabase.co", "dead99")
-    );
+    // The old address too: invites sent before the rename still go round.
+    for wrapper in [
+        "https://nightbarn.app/join",
+        "https://joinrift.app/join",
+        "nightbarn://join",
+    ] {
+        let web = parse_invite(&format!("{wrapper}#https://x.supabase.co#dead99")).unwrap();
+        assert_eq!(
+            (web.server_url.as_str(), web.invite_code.as_str()),
+            ("https://x.supabase.co", "dead99"),
+            "{wrapper}"
+        );
+    }
     assert_eq!(
         parse_invite("http://localhost:8000/#abc")
             .unwrap()

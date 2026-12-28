@@ -1640,6 +1640,30 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "1d87ecb2933e8aeadb3e3a02b828fed80a7528047e68b4f424523a0981a3a084"
 
 [[package]]
+name = "nightbarn-bot"
+version = "0.2.5"
+dependencies = [
+ "aes-gcm",
+ "base64 0.23.1",
+ "ed25519-dalek",
+ "futures-util",
+ "getrandom 0.4.3",
+ "hmac 0.13.0",
+ "joinrift-livekit",
+ "livekit-api",
+ "log",
+ "reqwest 0.13.5",
+ "rustls",
+ "serde",
+ "serde_json",
+ "sha2 0.11.1",
+ "tokio",
+ "tokio-tungstenite 0.30.0",
+ "url",
+ "x25519-dalek",
+]
+
+[[package]]
 name = "nix"
 version = "0.31.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2289,30 +2313,6 @@ dependencies = [
  "wasm-bindgen",
  "wasm-bindgen-futures",
  "web-sys",
-]
-
-[[package]]
-name = "rift-bot"
-version = "0.2.5"
-dependencies = [
- "aes-gcm",
- "base64 0.23.1",
- "ed25519-dalek",
- "futures-util",
- "getrandom 0.4.3",
- "hmac 0.13.0",
- "joinrift-livekit",
- "livekit-api",
- "log",
- "reqwest 0.13.5",
- "rustls",
- "serde",
- "serde_json",
- "sha2 0.11.1",
- "tokio",
- "tokio-tungstenite 0.30.0",
- "url",
- "x25519-dalek",
 ]
 
 [[package]]

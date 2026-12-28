@@ -16,9 +16,9 @@ use std::collections::HashMap;
 use std::process::Stdio;
 use std::sync::{Arc, Mutex};
 
-use rift_bot::panel::{actions, button, heading, text};
-use rift_bot::voice::{CHANNELS, Quality, SAMPLE_RATE, VoiceConnection, VoiceOptions};
-use rift_bot::{Bot, BotError, BotMessage, PanelOptions};
+use nightbarn_bot::panel::{actions, button, heading, text};
+use nightbarn_bot::voice::{CHANNELS, Quality, SAMPLE_RATE, VoiceConnection, VoiceOptions};
+use nightbarn_bot::{Bot, BotError, BotMessage, PanelOptions};
 use serde_json::json;
 use tokio::process::{Child, Command};
 
@@ -245,7 +245,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     })
     .await?;
 
-    // Rift knows none of these verbs. `summon` and `dismiss` say what a command
+    // Nightbarn knows none of these verbs. `summon` and `dismiss` say what a command
     // means, and the member's client acts on them: `dismiss` on `/disconnect`
     // drops the summon even if this bot has crashed.
     bot.session()

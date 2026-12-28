@@ -1,6 +1,6 @@
 //! What every example starts with: a session from the two files `join` wrote.
 
-use rift_bot::{BotSession, SessionConfig, load_seed};
+use nightbarn_bot::{BotSession, SessionConfig, load_seed};
 
 /// `<config file> <seed file>` from the command line, and anything after them.
 pub fn session_from_args() -> Result<(BotSession, Vec<String>), Box<dyn std::error::Error>> {

@@ -1,4 +1,4 @@
-//! A stand-in for a Rift server's HTTP API, for tests: answers each request
+//! A stand-in for a Nightbarn server's HTTP API, for tests: answers each request
 //! from a closure and records what was asked. Plain HTTP/1.1, one request per
 //! connection, which is all reqwest needs.
 

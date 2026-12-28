@@ -6,7 +6,11 @@
 //!
 //! - `<server-url>#<code>`, the plain form;
 //! - `rift://join#<server-url>#<code>`, what a landing page hands the app;
-//! - `https://joinrift.app/join#<server-url>#<code>`, the clickable one.
+//! - `https://nightbarn.app/join#<server-url>#<code>`, the clickable one.
+//!
+//! The wrapper's own address is never looked at, so invites made while the app
+//! was called Rift (`https://joinrift.app/join#...`) and `nightbarn://` links
+//! work the same.
 //!
 //! This mirrors the app's parser rather than inventing a looser one: a third
 //! reading of the format is a third thing that can disagree about where the

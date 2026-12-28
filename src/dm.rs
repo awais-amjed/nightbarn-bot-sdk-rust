@@ -165,7 +165,7 @@ impl DirectMessages {
         self.send(&to.peer_id, text).await
     }
 
-    /// Write to somebody, sealed to the two of you. They must have opened Rift
+    /// Write to somebody, sealed to the two of you. They must have opened Nightbarn
     /// once, or there is no chat key to seal to.
     pub async fn send(&self, peer_id: &str, text: &str) -> Result<()> {
         let me = self.session.require_user_id()?;

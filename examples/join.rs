@@ -9,7 +9,7 @@
 //! Run once. An invite is spent, so this saves the session's config beside
 //! the seed, and every other example starts from those two files.
 
-use rift_bot::{BotSession, JoinOptions, create_seed, load_seed};
+use nightbarn_bot::{BotSession, JoinOptions, create_seed, load_seed};
 
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {

@@ -9,7 +9,7 @@
 
 mod common;
 
-use rift_bot::Bot;
+use nightbarn_bot::Bot;
 
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
