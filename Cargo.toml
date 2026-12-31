@@ -1,6 +1,6 @@
 [package]
 name = "nightbarn-bot"
-version = "0.2.5"
+version = "0.2.6"
 edition = "2024"
 description = "Write a bot for Nightbarn in Rust: commands, replies, live panels, DMs, and voice"
 license = "Apache-2.0"
