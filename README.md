@@ -1,5 +1,11 @@
 # rift-bot
 
+> **This crate is now [`nightbarn-bot`](https://crates.io/crates/nightbarn-bot).**
+> Rift is called Nightbarn since December 2026, and new versions come out under
+> that name only. To move a bot over, depend on `nightbarn-bot` instead and write
+> `nightbarn_bot` where it said `rift_bot`. Nothing else changes: the seed and the
+> saved config stay as they are, and it is still the same bot on its server.
+
 Write a bot for [Rift](https://joinrift.app) in Rust: commands, replies, live
 panels, DMs, and voice in stereo, against any self-hosted Rift server.
 
